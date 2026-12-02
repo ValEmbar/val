@@ -1,0 +1,886 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3d2b1f">
+  <title>Kopi Ah! | Coffee Shop</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brown: #3d2b1f;
+      --coffee: #8b5e3c;
+      --coffee-light: #a97142;
+      --cream: #f5f0ea;
+      --card: #ffffff;
+      --text: #3d2b1f;
+      --muted: #6d625b;
+      --shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      transition: 0.3s;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(61,43,31,0.96);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 8%;
+    }
+
+    .logo {
+      color: white;
+      font-size: 28px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #d7a86e;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 120px 20px 60px;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(42px,8vw,70px);
+      margin-bottom: 16px;
+      animation: fadeDown 1s ease;
+    }
+
+    .hero-content p {
+      font-size: clamp(16px,2.5vw,20px);
+      margin-bottom: 30px;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 40px;
+      background: var(--coffee);
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--coffee-light);
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 90px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(28px,5vw,40px);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    .menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: #e7d7c9;
+    }
+
+    .card-content {
+      padding: 22px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 10px;
+      font-size: 21px;
+    }
+
+    .card-content p {
+      line-height: 1.6;
+      min-height: 52px;
+    }
+
+    .price {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 16px 0;
+      color: var(--coffee);
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+      gap: 20px;
+      margin-top: 35px;
+    }
+
+    .pay-card {
+      background: var(--card);
+      padding: 28px 18px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      font-weight: 600;
+    }
+
+    .about {
+      background: #e7d7c9;
+      border-radius: 25px;
+      text-align: center;
+      padding: 45px 30px;
+    }
+
+    .about p {
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .contact-form {
+      max-width: 700px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    #alamat {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    #alamat:focus {
+      border-color: var(--coffee);
+    }
+
+    footer {
+      background: var(--brown);
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+      line-height: 1.9;
+    }
+
+    .cart {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--brown);
+      color: white;
+      padding: 16px 22px;
+      border-radius: 50px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      z-index: 1000;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    #cart-popup {
+      display: none;
+      position: fixed;
+      right: 20px;
+      bottom: 88px;
+      width: min(360px,calc(100vw - 40px));
+      max-height: 75vh;
+      overflow-y: auto;
+      background: white;
+      color: var(--text);
+      padding: 22px;
+      border-radius: 20px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+      z-index: 1001;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .close-cart {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    #cart-items {
+      list-style: none;
+      margin-bottom: 15px;
+    }
+
+    #cart-items li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #e8e1dc;
+      font-size: 14px;
+    }
+
+    .remove-item {
+      border: none;
+      background: transparent;
+      color: #b33a3a;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    #total-harga {
+      margin: 15px 0;
+    }
+
+    .cart-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .cart-actions .btn {
+      width: 100%;
+    }
+
+    .toggle-mode {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      background: var(--coffee);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 18px;
+      cursor: pointer;
+      z-index: 1000;
+      font-weight: 600;
+    }
+
+    body.dark-mode {
+      --cream: #1e1e1e;
+      --card: #2d2d2d;
+      --text: #f5f0ea;
+      --muted: #c5b9b0;
+      --shadow: 0 8px 25px rgba(0,0,0,0.25);
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    .dark-mode .about {
+      background: #333;
+    }
+
+    .dark-mode .pay-card {
+      color: #f5f0ea;
+    }
+
+    .dark-mode #cart-popup {
+      background: #2d2d2d;
+      color: #f5f0ea;
+    }
+
+    .dark-mode .close-cart {
+      color: #f5f0ea;
+    }
+
+    .dark-mode #cart-items li {
+      border-color: #555;
+    }
+
+    .dark-mode #alamat,
+    .dark-mode .contact-form input,
+    .dark-mode .contact-form textarea {
+      background: #1e1e1e;
+      color: white;
+      border-color: #555;
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width:768px) {
+      header {
+        padding: 14px 5%;
+      }
+
+      .logo {
+        font-size: 23px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      section {
+        padding: 75px 5%;
+      }
+
+      .menu-container {
+        gap: 20px;
+      }
+
+      .card img {
+        height: 190px;
+      }
+    }
+
+    @media (max-width:420px) {
+      .cart {
+        right: 12px;
+        bottom: 12px;
+        padding: 13px 16px;
+      }
+
+      .toggle-mode {
+        left: 12px;
+        bottom: 12px;
+        padding: 13px 15px;
+      }
+
+      #cart-popup {
+        right: 12px;
+        bottom: 75px;
+        width: calc(100vw - 24px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Kopi Ah!</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#payment">Payment</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Kopi Ah!</h1>
+        <p>Nikmati rasa kopi premium dengan suasana modern dan elegan.</p>
+        <a href="#menu" class="btn">Pesan Sekarang</a>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+
+      <div class="section-title">
+        <h2>Menu Kopi</h2>
+        <p>Best seller pilihan pelanggan</p>
+      </div>
+
+      <div class="menu-container">
+
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85"
+            alt="Kopi Gula Aren"
+            loading="lazy">
+
+          <div class="card-content">
+            <h3>Gula Aren</h3>
+            <p>Kopi creamy dengan manis alami gula aren.</p>
+            <div class="price">Rp13.000</div>
+            <button class="btn" type="button" onclick="addToCart('Gula Aren')">Tambah</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85"
+            alt="Kopi Butterscotch"
+            loading="lazy">
+
+          <div class="card-content">
+            <h3>Butterscotch</h3>
+            <p>Perpaduan kopi dan caramel butterscotch.</p>
+            <div class="price">Rp14.000</div>
+            <button class="btn" type="button" onclick="addToCart('Butterscotch')">Tambah</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85"
+            alt="Americano"
+            loading="lazy">
+
+          <div class="card-content">
+            <h3>Americano</h3>
+            <p>Espresso klasik dengan rasa strong.</p>
+            <div class="price">Rp7.000</div>
+            <button class="btn" type="button" onclick="addToCart('Americano')">Tambah</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85"
+            alt="Caffe Latte"
+            loading="lazy">
+
+          <div class="card-content">
+            <h3>Caffè Latte</h3>
+            <p>Perpaduan espresso dan susu lembut.</p>
+            <div class="price">Rp12.000</div>
+            <button class="btn" type="button" onclick="addToCart('Caffè Latte')">Tambah</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=85"
+            alt="Cappuccino"
+            loading="lazy">
+
+          <div class="card-content">
+            <h3>Cappuccino</h3>
+            <p>Perpaduan espresso dengan foam lembut.</p>
+            <div class="price">Rp12.000</div>
+            <button class="btn" type="button" onclick="addToCart('Cappuccino')">Tambah</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PAYMENT -->
+    <section id="payment">
+
+      <div class="section-title">
+        <h2>Pembayaran</h2>
+        <p>Mendukung berbagai metode pembayaran digital</p>
+      </div>
+
+      <div class="payment-grid">
+        <div class="pay-card">QRIS</div>
+        <div class="pay-card">DANA</div>
+        <div class="pay-card">ShopeePay</div>
+        <div class="pay-card">GoPay</div>
+        <div class="pay-card">Transfer Bank</div>
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+
+      <div class="about">
+        <div class="section-title">
+          <h2>Tentang Kami</h2>
+        </div>
+
+        <p>
+          Kopi Ah! adalah coffee shop modern dengan konsep aesthetic
+          dan premium. Kami menghadirkan kopi berkualitas dengan bahan
+          pilihan untuk memberikan pengalaman terbaik bagi pecinta kopi.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+
+      <div class="section-title">
+        <h2>Hubungi Kami</h2>
+        <p>Kritik dan saran pelanggan sangat membantu kami menjadi lebih baik.</p>
+      </div>
+
+      <form class="contact-form" onsubmit="kirimPesan(event)">
+        <input type="text" id="nama-kontak" placeholder="Nama" required>
+        <input type="tel" id="telepon-kontak" placeholder="Nomor Telepon">
+        <textarea id="pesan-kontak" rows="5" placeholder="Pesan" required></textarea>
+        <button class="btn" type="submit">Kirim melalui WhatsApp</button>
+      </form>
+
+    </section>
+
+  </main>
+
+  <!-- KERANJANG -->
+  <div class="cart" id="cart" onclick="toggleCart()">
+    🛒 Keranjang: <span id="cart-count">0</span>
+  </div>
+
+  <div id="cart-popup">
+
+    <div class="cart-header">
+      <h3>Keranjang Belanja</h3>
+      <button class="close-cart" type="button" onclick="closeCart()">×</button>
+    </div>
+
+    <ul id="cart-items"></ul>
+
+    <h4 id="total-harga">Total: Rp0</h4>
+
+    <textarea
+      id="alamat"
+      rows="3"
+      placeholder="Masukkan alamat lengkap"></textarea>
+
+    <div class="cart-actions">
+      <button class="btn" type="button" onclick="checkoutWhatsApp()">
+        Checkout WhatsApp
+      </button>
+
+      <button
+        class="btn"
+        type="button"
+        onclick="kosongkanKeranjang()"
+        style="background:#777">
+        Kosongkan Keranjang
+      </button>
+    </div>
+
+  </div>
+
+  <!-- DARK MODE -->
+  <button
+    class="toggle-mode"
+    id="mode-button"
+    type="button"
+    onclick="toggleDarkMode()">
+    🌙 Dark Mode
+  </button>
+
+  <!-- FOOTER -->
+  <footer>
+    <h2>Kopi Ah!</h2>
+    <p>Instagram: @kopiah.id</p>
+    <p>WhatsApp: 0852-8283-0468</p>
+    <p>© 2026 Kopi Ah! All Rights Reserved.</p>
+  </footer>
+
+  <script>
+
+    // NOMOR WHATSAPP TOKO
+    const nomorWhatsApp = '6285282830468';
+
+    // DAFTAR HARGA MENU
+    const hargaMenu = {
+      'Gula Aren': 13000,
+      'Butterscotch': 14000,
+      'Americano': 7000,
+      'Caffè Latte': 12000,
+      'Cappuccino': 12000
+    };
+
+    // DATA KERANJANG
+    const cartItems = {};
+
+    // FORMAT RUPIAH
+    function formatRupiah(angka) {
+      return 'Rp' + angka.toLocaleString('id-ID');
+    }
+
+    // TAMBAH MENU KE KERANJANG
+    function addToCart(menu) {
+
+      if (!hargaMenu[menu]) return;
+
+      cartItems[menu] = (cartItems[menu] || 0) + 1;
+
+      renderCart();
+    }
+
+    // TAMPILKAN KERANJANG
+    function renderCart() {
+
+      const list = document.getElementById('cart-items');
+      const countElement = document.getElementById('cart-count');
+      const totalElement = document.getElementById('total-harga');
+
+      list.innerHTML = '';
+
+      let jumlahItem = 0;
+      let totalHarga = 0;
+
+      Object.entries(cartItems).forEach(([menu, jumlah]) => {
+
+        jumlahItem += jumlah;
+
+        totalHarga += hargaMenu[menu] * jumlah;
+
+        const item = document.createElement('li');
+
+        const detail = document.createElement('span');
+
+        detail.textContent =
+          `${menu} × ${jumlah} — ${formatRupiah(hargaMenu[menu] * jumlah)}`;
+
+        const hapus = document.createElement('button');
+
+        hapus.type = 'button';
+        hapus.className = 'remove-item';
+        hapus.textContent = 'Hapus';
+
+        hapus.onclick = () => hapusDariKeranjang(menu);
+
+        item.append(detail, hapus);
+
+        list.appendChild(item);
+
+      });
+
+      countElement.textContent = jumlahItem;
+
+      totalElement.textContent =
+        'Total: ' + formatRupiah(totalHarga);
+    }
+
+    // HAPUS MENU
+    function hapusDariKeranjang(menu) {
+
+      delete cartItems[menu];
+
+      renderCart();
+    }
+
+    // KOSONGKAN KERANJANG
+    function kosongkanKeranjang() {
+
+      Object.keys(cartItems).forEach(menu => {
+        delete cartItems[menu];
+      });
+
+      renderCart();
+    }
+
+    // BUKA / TUTUP KERANJANG
+    function toggleCart() {
+
+      const popup = document.getElementById('cart-popup');
+
+      popup.style.display =
+        popup.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // TUTUP KERANJANG
+    function closeCart() {
+
+      document.getElementById('cart-popup').style.display = 'none';
+    }
+
+    // DARK MODE
+    function toggleDarkMode() {
+
+      document.body.classList.toggle('dark-mode');
+
+      const aktif =
+        document.body.classList.contains('dark-mode');
+
+      document.getElementById('mode-button').textContent =
+        aktif ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+
+    // CHECKOUT WHATSAPP
+    function checkoutWhatsApp() {
+
+      const daftarMenu = Object.entries(cartItems);
+
+      if (daftarMenu.length === 0) {
+
+        alert('Keranjang masih kosong!');
+
+        return;
+      }
+
+      const alamat =
+        document.getElementById('alamat').value.trim();
+
+      if (!alamat) {
+
+        alert('Silakan isi alamat terlebih dahulu!');
+
+        document.getElementById('alamat').focus();
+
+        return;
+      }
+
+      let totalHarga = 0;
+
+      let pesan =
+        'Halo Kopi Ah! Saya ingin memesan:\n\n';
+
+      daftarMenu.forEach(([menu, jumlah], index) => {
+
+        const subtotal = hargaMenu[menu] * jumlah;
+
+        totalHarga += subtotal;
+
+        pesan +=
+          `${index + 1}. ${menu} × ${jumlah} — ${formatRupiah(subtotal)}\n`;
+      });
+
+      pesan +=
+        `\nTotal Harga: ${formatRupiah(totalHarga)}\n\nAlamat:\n${alamat}`;
+
+      const url =
+        `https://wa.me/${nomorWhatsApp}?text=${encodeURIComponent(pesan)}`;
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // FORM KONTAK WHATSAPP
+    function kirimPesan(event) {
+
+      event.preventDefault();
+
+      const nama =
+        document.getElementById('nama-kontak').value.trim();
+
+      const telepon =
+        document.getElementById('telepon-kontak').value.trim();
+
+      const pesan =
+        document.getElementById('pesan-kontak').value.trim();
+
+      const isi =
+        `Halo Kopi Ah!\nNama: ${nama}\nNomor Telepon: ${telepon || '-'}\nPesan: ${pesan}`;
+
+      window.open(
+        `https://wa.me/${nomorWhatsApp}?text=${encodeURIComponent(isi)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    }
+
+    // GAMBAR PENGGANTI JIKA GAMBAR UTAMA GAGAL DIMUAT
+    document.querySelectorAll('.card img').forEach(gambar => {
+
+      gambar.addEventListener('error', function() {
+
+        this.onerror = null;
+
+        this.src =
+          'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80';
+
+      });
+
+    });
+
+    // INISIALISASI KERANJANG
+    renderCart();
+
+  </script>
+
+</body>
+</html>
